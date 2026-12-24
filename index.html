@@ -1,128 +1,121 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Premium Proposal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A letter for you</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif}
-body{
-height:100vh;overflow:hidden;
-display:flex;justify-content:center;align-items:center;
-background:linear-gradient(135deg,#0f172a,#111827,#000);
-color:white;
-}
-.gift{
-position:relative;width:260px;height:220px;cursor:pointer;
-}
-.box{position:absolute;bottom:0;width:260px;height:150px;background:linear-gradient(135deg,#d4af37,#ffd700);border-radius:12px;}
-.lid{position:absolute;top:20px;width:260px;height:70px;background:linear-gradient(135deg,#f4d03f,#f39c12);border-radius:12px;transform-origin:left center;transition:1.2s;}
-.ribbonV{position:absolute;width:22px;height:220px;left:119px;background:#8b0000;}
-.ribbonH{position:absolute;width:260px;height:22px;top:84px;background:#8b0000;}
-.note{display:none;width:min(90vw,700px);padding:30px;border-radius:25px;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);text-align:center}
-#typing{white-space:pre-wrap;line-height:1.8;font-size:20px;min-height:220px}
-button{padding:12px 25px;border:none;border-radius:30px;margin:10px;font-size:18px;cursor:pointer}
-.yes{background:#22c55e;color:white}
-.no{background:#ef4444;color:white;position:relative}
-.star,.heart{position:absolute}
-.heart{font-size:24px;animation:rise 5s linear infinite}
-@keyframes rise{from{transform:translateY(100vh)}to{transform:translateY(-120vh)}}
-.lovePage{
-height:100vh;width:100vw;
-display:flex;flex-direction:column;justify-content:center;align-items:center;
-background:radial-gradient(circle,#1f2937,#000);
-animation:fadeIn 1.5s;
-}
-.lovePage h1{
-font-size:min(16vw,90px);
-animation:pulse 1.2s infinite;
-}
-.lovePage p{font-size:24px;margin-top:15px}
-@keyframes pulse{50%{transform:scale(1.12)}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; display: grid; place-items: center; padding: 24px;
+         background: #27345c; color: #27345c; font-family: 'Caveat', cursive; }
+  button { font: 700 1.5rem 'Caveat', cursive; cursor: pointer; border: 0;
+           border-radius: 8px; padding: 10px 26px; }
+  #envelope { width: min(320px, 90vw); aspect-ratio: 3/2; position: relative;
+              background: #f6c9d0; }
+  #envelope::before { content: ""; position: absolute; inset: 0; background: #eaa9b5;
+              clip-path: polygon(0 0, 100% 0, 50% 58%); }
+  #envelope span { position: absolute; bottom: 16px; width: 100%; text-align: center; }
+  #letter { display: none; width: min(520px, 100%); padding: 40px 32px;
+            font-size: 1.6rem; line-height: 40px; text-align: left;
+            background: repeating-linear-gradient(#fffdf8 0 39px, #c9d6ee 39px 40px); }
+  .buttons { display: flex; gap: 12px; margin-top: 40px; flex-wrap: wrap; }
+  #yes { background: #c2415b; color: #fff; }
+  #more { background: #e3e8f5; color: #27345c; }
+  #reply { margin-top: 40px; min-height: 40px; }
+  #envelope { perspective: 600px; animation: float 3s ease-in-out infinite; }
+  #envelope::before { transform-origin: top; transition: transform .8s; }
+  #envelope.open { animation: none; }
+  #envelope.open::before { transform: rotateX(180deg); }
+  #envelope.open span { opacity: 0; }
+  #letter.show { animation: rise .9s ease-out both; }
+  #letter.show > * { animation: appear .8s both; }
+  #letter.show > :nth-child(2) { animation-delay: .7s; }
+  #letter.show > :nth-child(3) { animation-delay: 1.5s; }
+  #letter.show > :nth-child(4) { animation-delay: 2.3s; }
+  #letter.show > :nth-child(5) { animation-delay: 3s; }
+  .buttons button { transition: transform .2s; }
+  .buttons button:hover { transform: scale(1.08); }
+  .heart { position: fixed; bottom: -40px; pointer-events: none; animation: fly linear forwards; }
+  @keyframes float { 50% { transform: translateY(-12px) rotate(-2deg); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(80px) scale(.9); } }
+  @keyframes appear { from { opacity: 0; transform: translateY(12px); } }
+  @keyframes fly { to { transform: translateY(-110vh) rotate(40deg); opacity: 0; } }
+  #envelope { width: min(360px, 90vw); border-radius: 12px; padding: 0;
+    background: linear-gradient(160deg, #a8324f, #7d1d39);
+    box-shadow: 0 24px 40px #0007, 0 0 40px #f7b6c455; }
+  #envelope::after { content: ""; position: absolute; inset: 0; border-radius: 12px;
+    border: 2px solid #e8c474;
+    background:
+      linear-gradient(to top right, #f3b7c3 49.6%, transparent 50%) bottom left / 50% 75% no-repeat,
+      linear-gradient(to top left, #f3b7c3 49.6%, transparent 50%) bottom right / 50% 75% no-repeat;
+    filter: drop-shadow(0 -2px 3px #0003); }
+  #envelope::before { z-index: 2; filter: drop-shadow(0 4px 3px #0004);
+    background: linear-gradient(#ffe1e7, #eea1b2); }
+  #envelope.open::before { z-index: 0; }
+  .seal { position: absolute; z-index: 3; left: calc(50% - 30px); top: calc(58% - 30px);
+    width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center;
+    font: normal 1.7rem serif; color: #ffe3a3;
+    background: radial-gradient(circle at 35% 30%, #d94a63, #8c1530);
+    box-shadow: 0 4px 8px #0006, inset 0 0 0 5px #a5213d;
+    animation: beat 1.4s ease-in-out infinite; transition: opacity .3s; }
+  #envelope span { z-index: 3; left: 0; bottom: -48px; color: #fff; }
+  #envelope.open .seal { opacity: 0; }
+  @keyframes beat { 50% { transform: scale(1.12); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } .heart { display: none; } }
 </style>
 </head>
 <body>
 
-<div id="gift" class="gift">
-<div id="lid" class="lid"></div>
-<div class="box"></div>
-<div class="ribbonV"></div>
-<div class="ribbonH"></div>
-</div>
+<button id="envelope" aria-label="Open the letter"><i class="seal" aria-hidden="true">❤</i><span>Tap to open</span></button>
 
-<div id="note" class="note">
-<h1>🎁 Surprise Message</h1>
-<div id="typing"></div>
-<div>
-<button class="yes" onclick="yesClick()">Haan ❤️</button>
-<button class="no" id="noBtn">Nahi 😅</button>
-</div>
-</div>
+<main id="letter">
+  <h1>Dear <span id="to">you</span>,</h1>
+  <p>I am truly sorry. I know what I did hurt you,
+     and I wish I had handled it better.</p>
+  <p>You matter to me a lot. I don't want my mistake
+     to come between us. I will try to do better.</p>
+  <p>Yours,<br><span id="from">me</span></p>
+  <div class="buttons">
+    <button id="yes">I forgive you</button>
+    <button id="more">I need some time</button>
+  </div>
+  <p id="reply" role="status"></p>
+</main>
 
 <script>
-for(let i=0;i<100;i++){
-let s=document.createElement('div');
-s.className='star';
-s.innerHTML='✦';
-s.style.left=Math.random()*100+'vw';
-s.style.top=Math.random()*100+'vh';
-document.body.appendChild(s);
-}
+  const $ = id => document.getElementById(id);
 
-gift.onclick=()=>{
-lid.style.transform='rotate(-120deg) translate(-30px,-20px)';
-setTimeout(()=>{
-gift.style.display='none';
-note.style.display='block';
-typeText();
-},1200);
-};
+  // Names come from the link: ?to=Name&from=Name
+  const names = new URLSearchParams(location.search);
+  if (names.get('to')) $('to').textContent = names.get('to');
+  if (names.get('from')) $('from').textContent = names.get('from');
 
-const text=`Hi 😊
+  function heart() {
+    const h = document.createElement('span');
+    h.className = 'heart';
+    h.textContent = '❤️';
+    h.style.left = Math.random() * 95 + 'vw';
+    h.style.fontSize = 14 + Math.random() * 22 + 'px';
+    h.style.animationDuration = 4 + Math.random() * 3 + 's';
+    h.onanimationend = () => h.remove();
+    document.body.appendChild(h);
+  }
 
-Main WiFi nahi hoon,
-par tumse connection strong lagta hai ❤️
-
-Main Google nahi hoon,
-par jo dhoondta hoon wo tum mein mil jata hai ✨
-
-Toh ek sawal hai...
-
-Kya tum meri favourite notification banogi? 💌`;
-
-function typeText(){
-let i=0;
-(function run(){
-if(i<text.length){
-typing.innerHTML+=text.charAt(i);
-i++;
-setTimeout(run,35);
-}
-})();
-}
-
-noBtn.addEventListener('mouseover',()=>{
-noBtn.style.left=(Math.random()*300-150)+'px';
-noBtn.style.top=(Math.random()*120-60)+'px';
-});
-
-function yesClick(){
-document.body.innerHTML=`
-<div class="lovePage">
-<h1>❤️ I LOVE YOU ❤️</h1>
-<p>You make my world brighter ✨</p>
-</div>`;
-
-for(let i=0;i<80;i++){
-let h=document.createElement('div');
-h.className='heart';
-h.innerHTML='❤️';
-h.style.left=Math.random()*100+'vw';
-h.style.animationDuration=(3+Math.random()*4)+'s';
-document.body.appendChild(h);
-}
-}
+  $('envelope').onclick = () => {
+    $('envelope').classList.add('open');
+    setTimeout(() => {
+      $('envelope').style.display = 'none';
+      $('letter').style.display = 'block';
+      $('letter').classList.add('show');
+      setInterval(heart, 600);
+    }, 900);
+  };
+  $('yes').onclick = () => {
+    $('reply').textContent = 'Thank you. It means a lot to me. ❤️';
+    for (let i = 0; i < 40; i++) setTimeout(heart, i * 60);
+  };
+  $('more').onclick = () => $('reply').textContent = "That's okay. Take all the time you need.";
 </script>
 </body>
 </html>
