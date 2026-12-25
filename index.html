@@ -80,9 +80,12 @@
     <button id="yes">I forgive you</button>
     <button id="more">I need some time</button>
   </div>
+      <p>Your answer will be sent to me.</p>
   <p id="reply" role="status"></p>
 </main>
-
+<form name="reply" data-netlify="true" hidden>
+  <input name="answer">
+</form>
 <script>
   const $ = id => document.getElementById(id);
 
@@ -116,6 +119,19 @@
     for (let i = 0; i < 40; i++) setTimeout(heart, i * 60);
   };
   $('more').onclick = () => $('reply').textContent = "That's okay. Take all the time you need.";
+function send(answer) {
+  fetch('/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ 'form-name': 'reply', answer })
+  }).then(r => { if (!r.ok) throw new Error(); })
+    .catch(() => alert('Your answer could not be sent. Please message me.'));
+}
+
+document.getElementById('yes')
+  .addEventListener('click', () => send('I forgive you'));
+document.getElementById('more')
+  .addEventListener('click', () => send('I need some time'));
 </script>
 </body>
 </html>
